@@ -1,18 +1,19 @@
 # Dante Jeon
 
-**Software engineer working on systematic trading**
+**Software engineer · Systematic trading · AI automation**
 
-I build trading systems and use them to test and run my own strategies. When a live trade differs from a backtest, I trace it back through the signal, the order and the fill to find where the two paths diverged.
+I build trading systems and the tools I use to test them. When a live trade differs from a backtest, I trace it from the strategy signal through the order to the final fill.
 
 ## [Ohlryn](https://github.com/ohlryn/ohlryn)
 
-I develop Ohlryn, an open-source framework for backtesting and live trading. It lets me use the same Python strategy code in both environments.
+I develop Ohlryn, an open-source framework for backtesting and live trading.
 
-- **What if a candle touches both a stop and a profit target?** The candle alone can’t tell us which came first. Ohlryn makes the [order of events](https://github.com/ohlryn/ohlryn/blob/main/docs/execution-policy.md) explicit. The current policy checks the stop first.
-- **What if a bot restarts before an exchange confirms an order?** The [live execution layer](https://github.com/ohlryn/ohlryn/blob/main/docs/live-execution.md#order-identity-and-state) tracks order identity and fills across restarts to avoid submitting the same order twice.
+- **One strategy, two environments.** I reuse Python strategy code in backtests and live trading so I can compare signals directly.
+- **Two engines, shared examples.** I run Python and Rust backtests against the same scenarios to catch differences in how the engines size and fill orders.
+- **Recovery after a lost reply.** If the connection drops after an order goes out, the bot looks up the original order ID on restart to avoid sending a duplicate.
 
-[Run a backtest](https://github.com/ohlryn/ohlryn/blob/main/docs/guide/installation.md) · [한국어 가이드](https://github.com/ohlryn/ohlryn/blob/main/docs/guide/installation.ko.md)
+[Explore the design](https://ohlryn.github.io/ohlryn/design/) · [Run a backtest](https://ohlryn.github.io/ohlryn/guide/installation/) · [한국어 가이드](https://ohlryn.github.io/ohlryn/ko/guide/installation/)
 
 ## How I work with AI agents
 
-I build tools that coordinate coding agents across implementation, testing and review. I define the expected behavior up front, isolate parallel changes in Git worktrees and review each diff alongside its test results.
+I build tools that coordinate coding agents across separate Git worktrees. I define the expected behavior up front and separate implementation from review. For a bug fix, I ask the reviewer to reproduce the failure, then check that reverting the fix makes the test fail again.
